@@ -1,4 +1,6 @@
-function EmployeeList({ employees }) {
+function EmployeeList(props) {
+    const employees = props.employees;
+
     return (
         <div>
             <h2>Employee List</h2>
@@ -15,7 +17,8 @@ function EmployeeList({ employees }) {
                         </tr>
                     </thead>
                     <tbody>
-                        {employees.map((employee) => (
+                        {employees.map(function(emp) {
+                            return (
                             <tr
                             key={emp.id}
                             className={emp.salary > 80000 ? "highlisht" : ""}
@@ -25,7 +28,8 @@ function EmployeeList({ employees }) {
                                 <td>{emp.department}</td>
                                 <td>{emp.salary.toLocaleString()}</td>
                             </tr>
-                        ))}
+                            );
+                            })}
                     </tbody>
                 </table>
             )}
